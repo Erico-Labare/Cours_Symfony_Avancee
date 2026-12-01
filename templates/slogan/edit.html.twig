@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Slogan{% endblock %}
+
+{% block body %}
+    <h1>Edit Slogan</h1>
+
+    {{ include('slogan/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_slogan_index') }}">back to list</a>
+
+    {{ include('slogan/_delete_form.html.twig') }}
+{% endblock %}

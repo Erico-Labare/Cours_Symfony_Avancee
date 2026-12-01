@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Slogan index{% endblock %}
+
+{% block body %}
+    <h1>Slogan index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Content</th>
+                <th>CreatedAt</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for slogan in slogans %}
+            <tr>
+                <td>{{ slogan.id }}</td>
+                <td>{{ slogan.content }}</td>
+                <td>{{ slogan.createdAt ? slogan.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_slogan_show', {'id': slogan.id}) }}">show</a>
+                    <a href="{{ path('app_slogan_edit', {'id': slogan.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_slogan_new') }}">Create new</a>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Slogan{% endblock %}
+
+{% block body %}
+    <h1>Slogan</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ slogan.id }}</td>
+            </tr>
+            <tr>
+                <th>Content</th>
+                <td>{{ slogan.content }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ slogan.createdAt ? slogan.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_slogan_index') }}">back to list</a>
+
+    <a href="{{ path('app_slogan_edit', {'id': slogan.id}) }}">edit</a>
+
+    {{ include('slogan/_delete_form.html.twig') }}
+{% endblock %}
