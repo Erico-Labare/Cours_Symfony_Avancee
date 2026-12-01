@@ -13,17 +13,15 @@ class MailerService
     }
 
     public function send(
-        string $to,
-        string $subject,
-        string $content,
-        string $from = 'hello@example.fr'
-    ): void
-    {
+        string $destinataire,
+        string $sujet,
+        string $texte
+    ): void {
         $email = (new Email())
-            ->from($from)
-            ->to($to)
-            ->subject($subject)
-            ->html($content);
+            ->from('no-reply@monservice.local')
+            ->to($destinataire)
+            ->subject($sujet)
+            ->text($texte);
 
         $this->mailer->send($email);
     }

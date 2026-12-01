@@ -15,7 +15,7 @@ class MailerController extends AbstractController
         $mailerService->send(
             'you@exemple.fr',
             'Bonjour',
-            '<h1>Bonjour !</h1><p>Voici un email.</p>'
+            'Bonjour ! Voici un email envoyé depuis notre service LaPoste.'
         );
 
         return new Response('E-mail envoyé !');
