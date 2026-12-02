@@ -10,15 +10,19 @@ use Symfony\Component\Routing\Attribute\Route;
 class MailerController extends AbstractController
 {
     #[Route('/mail', name: 'mail')]
-    public function sendMail(MailerService $mailerService): Response
+    public function sendMail(MailerService $laPosteService): Response
     {
-        $mailerService->send(
-            'you@exemple.fr',
-            'Bonjour',
-            'Bonjour ! Voici un email envoyé depuis notre service LaPoste.'
+        $laPosteService->sendTemplate(
+            'you@example.fr',
+            'Bienvenue dans notre équipe !',
+            'emails/team_event.html.twig',
+            [
+                'teamName' => 'Symfony',
+            ]
         );
 
         return new Response('E-mail envoyé !');
     }
 }
+
 

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    <h1>Créer une manifestation</h1>
+
+    {% include 'manifestation/_form.html.twig' %}
+
+    <a href="{{ path('manifestation_index') }}">
+        Retour à la liste
+    </a>
+
+{% endblock %}

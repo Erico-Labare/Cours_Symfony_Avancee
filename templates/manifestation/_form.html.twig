@@ -1,0 +1,14 @@
+{{ form_start(form) }}
+
+    {{ form_row(form.name) }}
+    {{ form_row(form.description) }}
+    {{ form_row(form.date) }}
+
+<h3>Slogans disponibles</h3>
+{{ form_row(form.slogans) }}
+
+<button type="submit">
+    {{ button_label|default('Enregistrer') }}
+</button>
+
+{{ form_end(form) }}

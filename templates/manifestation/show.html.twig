@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    <h1>{{ manifestation.name }}</h1>
+
+    <p>{{ manifestation.description }}</p>
+
+    <p>
+        Date : {{ manifestation.date|date('d/m/Y H:i') }}
+    </p>
+
+    <h2>Slogans associés</h2>
+
+    <ul>
+        {% for slogan in manifestation.slogans %}
+            <li>{{ slogan.content }}</li>
+        {% else %}
+            <li>Aucun slogan associé.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ path('manifestation_edit', {
+        id: manifestation.id
+    }) }}">
+        Modifier
+    </a>
+
+    <a href="{{ path('manifestation_index') }}">
+        Retour
+    </a>
+
+{% endblock %}

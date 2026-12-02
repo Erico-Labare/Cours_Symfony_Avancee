@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    <h1>Liste des manifestations</h1>
+
+    <a href="{{ path('manifestation_new') }}">
+        Créer une manifestation
+    </a>
+
+    <hr>
+
+    {% for manifestation in manifestations %}
+
+        <h2>{{ manifestation.name }}</h2>
+
+        <p>{{ manifestation.description }}</p>
+
+        <p>
+            Date : {{ manifestation.date|date('d/m/Y H:i') }}
+        </p>
+
+        <a href="{{ path('manifestation_show', {
+            id: manifestation.id
+        }) }}">
+            Voir
+        </a>
+
+        <a href="{{ path('manifestation_edit', {
+            id: manifestation.id
+        }) }}">
+            Modifier
+        </a>
+
+        <form method="post"
+              action="{{ path('manifestation_delete', {
+                  id: manifestation.id
+              }) }}"
+              onsubmit="return confirm('Supprimer cette manifestation ?');">
+
+            <input type="hidden"
+                   name="_token"
+                   value="{{ csrf_token('delete' ~ manifestation.id) }}">
+
+            <button type="submit">Supprimer</button>
+        </form>
+
+        <hr>
+
+    {% else %}
+
+        <p>Aucune manifestation pour le moment.</p>
+
+    {% endfor %}
+
+{% endblock %}
