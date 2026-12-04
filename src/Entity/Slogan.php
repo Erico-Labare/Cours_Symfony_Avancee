@@ -30,7 +30,7 @@ class Slogan
     #[ORM\PrePersist]
     public function setDate(): void
     {
-        $this->date = new \DateTimeImmutable();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
     public function __construct()

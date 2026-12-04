@@ -8,6 +8,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Message\SendEmail;
+use Symfony\Component\Messenger\MessageBusInterface;
 
 class TestController extends AbstractController
 {
@@ -42,4 +44,25 @@ class TestController extends AbstractController
             'form' => $form,
         ]);
     }
+
+
+        #[Route('/mess', name: 'app_mess')]
+        public function mess(
+                MessageBusInterface $messageBus,
+            ): Response {
+
+                // Création du message
+                $message = new SendEmail(
+                    'test@example.fr',
+                    'Test Messenger',
+                    'Bonjour ! Ceci est un mail envoyé avec Symfony Messenger.'
+                );
+
+                // Envoi du message dans la file d'attente
+                $messageBus->dispatch($message);
+
+                return new Response('Message envoyé dans la file Messenger !');
+            }
+
+
 }
